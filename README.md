@@ -1,3 +1,5 @@
+<img src="OptiFNF-icon.svg" width="40" />
+
 <div align="center">
 
 # ⚡ OptiFNF

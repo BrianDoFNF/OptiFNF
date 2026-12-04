@@ -1,4 +1,7 @@
-<img src="OptiFNF-icon.svg" width="40" />
+<div align="center">
+  <img src="OptiFNF-icon.svg" alt="Logo do Projeto" width="180" />
+</div>
+
 
 <div align="center">
 

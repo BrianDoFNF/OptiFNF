@@ -38,7 +38,7 @@ O **OptiFNF** analisa o mod, aplica otimizações que você escolhe e gera um no
 
 ## 🚀 Como usar
 
-1. Abra o `OptiFNF.html` no navegador (celular ou PC).
+1. Abra o `https://optifnf.edgeone.dev/` no navegador (celular ou PC).
 2. Toque em **Abrir mod** e escolha um `.zip`, ou use **Escolher uma pasta**.
 3. Confira o tipo detectado, o número de arquivos e o tamanho.
 4. Escolha um perfil ou ajuste as opções nas abas **Imagens**, **Charts**, **Scripts** e **Arquivos**.

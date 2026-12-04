@@ -30,10 +30,16 @@ O **OptiFNF** analisa o mod, aplica as otimizações que você escolhe e gera um
 | Plataforma | Formato | Como obter |
 | --- | --- | --- |
 | 🌐 **Navegador** | `OptiFNF.html` | Abra o arquivo no navegador. |
-| 🤖 **Android** | APK (`com.opti.fnf`) | Compile o projeto Android (veja abaixo). |
-| 🪟 **Windows** | Instalador `.exe` e versão portátil | Aba **Releases**. |
-| 🍎 **macOS** | `.dmg` (Intel e Apple Silicon) | Aba **Releases**. |
-| 🐧 **Linux** | `.AppImage` e `.deb` | Aba **Releases**. |
+| 🤖 **Android** | APK (`com.opti.fnf`) | Aba [**Releases**](https://github.com/BrianDoFNF/OptiFNF/releases/tag/v1.0.0_android), tag `v1.0.0_android`. |
+| 🪟 **Windows** | Instalador `.exe` e versão portátil | Aba [**Releases**](https://github.com/BrianDoFNF/OptiFNF/releases). |
+| 🍎 **macOS** | `.dmg` (Intel e Apple Silicon) | Aba [**Releases**](https://github.com/BrianDoFNF/OptiFNF/releases). |
+| 🐧 **Linux** | `.AppImage` e `.deb` | Aba [**Releases**](https://github.com/BrianDoFNF/OptiFNF/releases). |
+
+**Verificar o download do Android (SHA-256):**
+
+```
+601b755289786ca947d119edfff8cc1ae46a7108443c7352f219980251762b5e
+```
 
 As versões Android e Desktop usam o mesmo HTML como interface e acrescentam sistemas nativos:
 
@@ -104,7 +110,9 @@ Na aba **Analisador** você vê, antes de otimizar, o que mais pesa no mod. Isso
 | ⚖️ **Equilibrado** | Recomendado: comprime, minifica, limpa scripts e reduz imagens acima de 2048 px. |
 | 🚀 **Máximo** | Mais agressivo: imagens até 1024 px, avisa duplicados e usa compressão máxima do ZIP. |
 
-## 🛠️ Compilando as versões
+## 🛠️ Compilando as versões (opcional)
+
+Você não precisa compilar nada para usar o OptiFNF: baixe pronto na aba **Releases**. As instruções abaixo são para quem quer gerar as versões por conta própria.
 
 ### 🤖 Android
 Projeto Android em Java, sem dependências externas (Android 8 ou mais novo). Abra a pasta do projeto no **CodeAssist** ou no **Android Studio** e gere o APK. A interface é o próprio `OptiFNF.html`, carregado em um WebView.
@@ -113,7 +121,7 @@ Projeto Android em Java, sem dependências externas (Android 8 ou mais novo). Ab
 Aplicativo [Electron](https://www.electronjs.org/). O workflow `.github/workflows/build.yml` compila os três sistemas no **GitHub Actions**:
 
 - A cada envio de arquivos, os instaladores ficam em **Actions > Artifacts**.
-- Ao criar uma **Release** com uma tag como `v1.0.0`, os instaladores são anexados a ela automaticamente.
+- Ao criar uma **Release** com uma tag como `v1.0.0` (tags terminadas em `_android` são ignoradas), os instaladores são anexados a ela automaticamente.
 
 Para rodar localmente: `npm install` e `npm start` dentro da pasta `desktop/`.
 

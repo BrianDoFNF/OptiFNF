@@ -37,7 +37,14 @@ O **OptiFNF** analisa o mod, aplica só as otimizações que você escolher e ge
 | 🍎 **macOS** | `.dmg` (Intel e Apple Silicon) | Aba [**Releases**](https://github.com/BrianDoFNF/OptiFNF/releases). |
 | 🐧 **Linux** | `.AppImage` e `.deb` | Aba [**Releases**](https://github.com/BrianDoFNF/OptiFNF/releases). |
 
-Para conferir um download, compare o SHA-256 mostrado pelo GitHub em cada arquivo da Release.
+**Verificar o download do Android (SHA-256):**
+
+| Versão | SHA-256 |
+| --- | --- |
+| v1.1.0 | `94a5a92f10c1455b56a7a7f6e3c8543fd06ad74cc26103b486a70303eb38b615` |
+| v1.0.0 | `601b755289786ca947d119edfff8cc1ae46a7108443c7352f219980251762b5e` |
+
+Para os demais arquivos, compare o SHA-256 mostrado pelo GitHub em cada arquivo da Release.
 
 As versões Android e Desktop usam o mesmo HTML como interface e acrescentam sistemas nativos:
 

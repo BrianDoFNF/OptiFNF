@@ -6,7 +6,6 @@
 <title>OptiFNF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 :root{--bg:#000;--sf:#0d0a16;--sf2:#171230;--tx:#f3f0fd;--mut:#968fb4;--ac:#8b5cff;--ac2:#b794ff;--bd:#261f42;--bar:#000000e8;--f:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -43,7 +42,7 @@ main{max-width:620px;margin:0 auto;padding:0 14px}
 .stats div{background:var(--sf2);border-radius:14px;padding:11px 4px}
 .stats b{display:block;font:700 18px var(--m);letter-spacing:-.5px}
 .stats small{color:var(--mut);font-size:11.5px}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
 .chip{width:auto;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;border-radius:16px;text-align:left;background:var(--sf);color:var(--mut);border:1.5px solid var(--bd);box-shadow:none;font-size:13.5px;font-weight:700}
 .chip .ic{color:var(--ac);margin-bottom:4px}
 .chip b{color:var(--tx);font-size:14px}
@@ -82,7 +81,9 @@ body[data-sec=ana] #run{display:none}
 .ring small{color:var(--mut);font-size:12px}
 #log{max-height:200px;overflow:auto;font:12px/1.5 var(--m);color:var(--mut);white-space:pre-wrap}
 .lang{display:flex;align-items:center;gap:4px;padding:0 8px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--mut)}.lang .ic{width:16px;height:16px}.lang select{border:0;background:none;padding:10px 0;font:600 12px var(--m);color:var(--tx);width:auto}
-.hide{display:none}
+.iss{border-left:3px solid var(--mut);background:var(--sf2);border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:13px}.iss b{display:block;font:600 12px var(--m);overflow-wrap:anywhere}.iss small{display:block;color:var(--mut);margin-top:3px}.iss.s-a{border-color:#ff6b8a}.iss.s-m{border-color:#ffb454}
+.sec{background:var(--sf2);color:var(--tx)}#chgList .row span{overflow-wrap:anywhere}
+.hide{display:none!important}
 </style>
 </head>
 <body>
@@ -110,6 +111,7 @@ body[data-sec=ana] #run{display:none}
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
 </defs></svg>
 <div class="appbar"><div class="seg"><button class="sb on" data-s="opt"><svg class="ic"><use href="#i-bolt"/></svg><tx-t data-i="opt">Otimizador</tx-t></button><button class="sb" data-s="ana"><svg class="ic"><use href="#i-pie"/></svg><tx-t data-i="ana">Analisador</tx-t></button></div><label class="lang"><svg class="ic"><use href="#i-globe"/></svg><select id="lang"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option><option value="ru">Русский</option><option value="fr">Français</option></select></label></div>
 
@@ -133,11 +135,10 @@ body[data-sec=ana] #run{display:none}
 
 <div id="opts" class="hide">
 <section id="s-opt">
-<div class="chips"><button class="chip" data-p="s"><svg class="ic"><use href="#i-shrink"/></svg><b><tx-t data-i="p1">Leve</tx-t></b><small><tx-t data-i="p1d">Só o essencial</tx-t></small></button><button class="chip on" data-p="b"><svg class="ic"><use href="#i-scale"/></svg><b><tx-t data-i="p2">Equilibrado</tx-t></b><small><tx-t data-i="p2d">Recomendado</tx-t></small></button><button class="chip" data-p="m"><svg class="ic"><use href="#i-rocket"/></svg><b><tx-t data-i="p3">Máximo</tx-t></b><small><tx-t data-i="p3d">Mais leve possível</tx-t></small></button></div>
-<div class="tabs"><button class="tab on" data-t="img"><svg class="ic"><use href="#i-image"/></svg><tx-t data-i="img">Imagens</tx-t></button><button class="tab" data-t="cht"><svg class="ic"><use href="#i-note"/></svg><tx-t data-i="cht">Charts</tx-t></button><button class="tab" data-t="scr"><svg class="ic"><use href="#i-code"/></svg><tx-t data-i="scr">Scripts</tx-t></button><button class="tab" data-t="fil"><svg class="ic"><use href="#i-files"/></svg><tx-t data-i="fil">Arquivos</tx-t></button></div>
+<div class="chips"><button class="chip" data-p="p"><svg class="ic"><use href="#i-shrink"/></svg><b>Potato Mode</b><small data-tx="Máxima economia, para aparelhos fracos|Maximum savings, for weak devices">Máxima economia, para aparelhos fracos</small></button><button class="chip on" data-p="b"><svg class="ic"><use href="#i-scale"/></svg><b>Balanced Mode</b><small data-tx="Recomendado, sem mexer em scripts|Recommended, leaves scripts alone">Recomendado, sem mexer em scripts</small></button><button class="chip" data-p="f"><svg class="ic"><use href="#i-rocket"/></svg><b>Performance Mode</b><small data-tx="Tudo ligado, com limpeza de scripts|Everything on, including script cleanup">Tudo ligado, com limpeza de scripts</small></button><button class="chip" data-p="c"><svg class="ic"><use href="#i-sliders"/></svg><b>Custom Mode</b><small data-tx="Controle individual|Individual control">Controle individual</small></button></div>
+<div class="tabs"><button class="tab on" data-t="img"><svg class="ic"><use href="#i-image"/></svg><tx-t data-i="img">Imagens</tx-t></button><button class="tab" data-t="cht"><svg class="ic"><use href="#i-note"/></svg><tx-t data-i="cht">Charts</tx-t></button><button class="tab" data-t="scr"><svg class="ic"><use href="#i-code"/></svg><tx-t data-i="scr">Scripts</tx-t></button><button class="tab" data-t="fil"><svg class="ic"><use href="#i-files"/></svg><tx-t data-i="fil">Arquivos</tx-t></button><button class="tab" data-t="aud"><svg class="ic"><use href="#i-note"/></svg><tx-t data-tx="Áudio|Audio">Áudio</tx-t></button></div>
 <div class="card pane" id="p-img">
-<div class="row"><i class="ri"><svg class="ic"><use href="#i-shrink"/></svg></i><span><tx-t data-i="o1">Comprimir PNG</tx-t><small><tx-t data-i="o1d">Sem perda visível</tx-t></small></span><input type="checkbox" id="oPng" checked></div>
-<div class="row"><i class="ri"><svg class="ic"><use href="#i-resize"/></svg></i><span><tx-t data-i="o2">Reduzir imagens grandes</tx-t><small><tx-t data-i="o2d">Pula spritesheets (.xml), ícones e atlas</tx-t></small></span><select id="oMax"><option value="0" data-i="no">Não</option><option value="2048" selected>2048</option><option value="1024">1024</option><option value="512">512</option></select></div>
+<div class="row"><i class="ri"><svg class="ic"><use href="#i-shrink"/></svg></i><span><tx-t data-i="o1">Comprimir PNG</tx-t><small><tx-t data-tx="Sem perda: não muda nenhum pixel nem o tamanho da imagem|Lossless: changes no pixel and not the image size">Sem perda: não muda nenhum pixel nem o tamanho da imagem</tx-t></small></span><input type="checkbox" id="oPng" checked></div>
 </div>
 <div class="card pane hide" id="p-cht">
 <div class="row"><i class="ri"><svg class="ic"><use href="#i-braces"/></svg></i><span><tx-t data-i="o3">Minificar JSON</tx-t><small><tx-t data-i="o3d">Charts, personagens, semanas, metadados</tx-t></small></span><input type="checkbox" id="oJson" checked></div>
@@ -146,14 +147,17 @@ body[data-sec=ana] #run{display:none}
 <div class="card pane hide" id="p-scr">
 <div class="row"><i class="ri"><svg class="ic"><use href="#i-code"/></svg></i><span><tx-t data-i="o5">Limpar scripts</tx-t><small><tx-t data-i="o5d">Lua/HScript no Psych, .hxc no V-Slice: tira linhas vazias e comentários</tx-t></small></span><input type="checkbox" id="oLua" checked></div>
 </div>
+<div class="card pane hide" id="p-aud"><div class="row"><i class="ri"><svg class="ic"><use href="#i-note"/></svg></i><span><tx-t data-tx="Limpar metadados de áudio|Clean audio metadata">Limpar metadados de áudio</tx-t><small data-tx="MP3: remove tags ID3. WAV: remove blocos extras. OGG não é alterado. Nunca converte formato nem mexe no som.|MP3: removes ID3 tags. WAV: removes extra chunks. OGG is not changed. Never converts formats or touches the sound.">MP3: remove tags ID3. WAV: remove blocos extras. OGG não é alterado. Nunca converte formato nem mexe no som.</small></span><input type="checkbox" id="oAud" checked></div></div>
 <div class="card pane hide" id="p-fil">
+<div class="row hide" id="oDiskRow"><i class="ri"><svg class="ic"><use href="#i-down"/></svg></i><span><tx-t data-tx="Salvar direto no disco|Save straight to disk">Salvar direto no disco</tx-t><small data-tx="Recomendado para mods grandes: o ZIP é gravado no arquivo aos poucos, sem ocupar memória.|Recommended for large mods: the ZIP is written to the file piece by piece, without using memory.">Recomendado para mods grandes: o ZIP é gravado no arquivo aos poucos, sem ocupar memória.</small></span><input type="checkbox" id="oDisk"></div>
 <div class="row"><i class="ri"><svg class="ic"><use href="#i-trash"/></svg></i><span><tx-t data-i="o6">Remover lixo</tx-t><small>.DS_Store, Thumbs.db, .bak, .tmp</small></span><input type="checkbox" id="oJunk" checked></div>
 <div class="row"><i class="ri"><svg class="ic"><use href="#i-copy"/></svg></i><span><tx-t data-i="o7">Avisar duplicados</tx-t><small><tx-t data-i="o7d">Só relata, não apaga nada</tx-t></small></span><input type="checkbox" id="oDup"></div>
 <div class="row"><i class="ri"><svg class="ic"><use href="#i-folder"/></svg></i><span><tx-t data-i="o8">Tirar pasta-embrulho</tx-t><small><tx-t data-i="o8d">Sobe a raiz do mod no ZIP</tx-t></small></span><input type="checkbox" id="oStrip"></div>
-<div class="row"><i class="ri"><svg class="ic"><use href="#i-clock"/></svg></i><span><tx-t data-i="o9">Compressão do ZIP</tx-t><small><tx-t data-i="o9d">Máxima é mais lenta</tx-t></small></span><select id="oLvl"><option value="1" data-i="fast">Rápida</option><option value="6" selected data-i="norm">Normal</option><option value="9" data-i="maxl">Máxima</option></select></div>
+<div class="row"><i class="ri"><svg class="ic"><use href="#i-clock"/></svg></i><span><tx-t data-i="o9">Compressão do ZIP</tx-t><small><tx-t data-tx="Sem compressão grava mais rápido, mas gera um ZIP maior|No compression writes faster but makes a bigger ZIP">Sem compressão grava mais rápido, mas gera um ZIP maior</tx-t></small></span><select id="oLvl"><option value="1" data-tx="Sem compressão|No compression">Sem compressão</option><option value="6" selected data-tx="Padrão|Standard">Padrão</option></select></div>
 </div>
 </section>
 <section id="s-ana" class="hide">
+<div class="card"><p class="lbl" data-tx="Diagnóstico de desempenho|Performance diagnostics">Diagnóstico de desempenho</p><button id="deepBtn"><svg class="ic"><use href="#i-target"/></svg><tx-t data-tx="Analisar a fundo|Deep scan">Analisar a fundo</tx-t></button><p id="diagP" style="color:var(--mut);font:500 12px var(--m);margin:8px 0"></p><div id="diag"></div><p style="margin:12px 0 0"><button id="repBtn2" class="sec hide"><svg class="ic"><use href="#i-files"/></svg><tx-t data-tx="Baixar relatório|Download report">Baixar relatório</tx-t></button></p></div>
 <div class="card"><p class="lbl"><tx-t data-i="wt">Peso por tipo</tx-t></p><div id="cats"></div></div>
 <div class="card"><p class="lbl"><tx-t data-i="hv">Arquivos mais pesados</tx-t></p><div id="heavy"></div></div>
 </section>
@@ -163,9 +167,12 @@ body[data-sec=ana] #run{display:none}
 <p class="lbl"><tx-t data-i="res">Resultado</tx-t></p>
 <div class="ring" id="ring"><div><b id="rSave">-</b><small><tx-t data-i="sav">economia</tx-t></small></div></div>
 <div class="stats" style="grid-template-columns:1fr 1fr"><div><b id="rBefore">-</b><small><tx-t data-i="bef">antes</tx-t></small></div><div><b id="rAfter">-</b><small><tx-t data-i="aft">depois</tx-t></small></div></div>
+<p class="lbl" style="margin-top:14px" data-tx="Textura estimada (RGBA)|Estimated texture (RGBA)">Textura estimada (RGBA)</p><div id="rVram" style="font:700 16px var(--m)"></div><p id="integ" style="color:var(--mut);font-size:12.5px;margin:10px 0 0"></p><p style="color:var(--mut);font-size:12px;margin:8px 0 0" data-tx="FPS, frame time e RAM no jogo não são medidos aqui: meça dentro da engine.|In-game FPS, frame time and RAM are not measured here: measure inside the engine.">FPS, frame time e RAM no jogo não são medidos aqui: meça dentro da engine.</p>
 <p style="margin:12px 0 0"><button id="dl"><svg class="ic"><use href="#i-down"/></svg><tx-t data-i="dl">Baixar mod otimizado</tx-t></button></p>
+<p style="margin:10px 0 0"><button id="repBtn" class="sec"><svg class="ic"><use href="#i-files"/></svg><tx-t data-tx="Baixar relatório|Download report">Baixar relatório</tx-t></button></p>
 </div>
 
+<div class="card hide" id="chgCard"><p class="lbl" data-tx="Alterações (desligue para desfazer)|Changes (turn off to undo)">Alterações (desligue para desfazer)</p><div id="chgList"></div><p style="margin:12px 0 0"><button id="chgApply"><svg class="ic"><use href="#i-down"/></svg><tx-t data-tx="Aplicar seleção|Apply selection">Aplicar seleção</tx-t></button></p></div>
 <div class="card hide" id="logCard"><p class="lbl"><tx-t data-i="det">Detalhes</tx-t></p><div id="log"></div></div>
 
 <div id="run" class="hide"><button id="go"><svg class="ic"><use href="#i-bolt"/></svg><tx-t data-i="go">Otimizar</tx-t></button><div class="bar"><i id="prog"></i></div></div>
@@ -174,7 +181,7 @@ body[data-sec=ana] #run{display:none}
 <script>
 const $=id=>document.getElementById(id);
 let zip=null,files=[],origName="mod.zip",origSize=0,outBlob=null,root="";
-const sz=f=>f._sz??(f._data&&f._data.uncompressedSize)??0;
+const sz=f=>f.usize;
 function findRoot(all){const names=all.filter(n=>!/^__MACOSX\//.test(n));let r="";for(;;){const t=new Set(names.map(n=>n.slice(r.length).split("/")[0]));if(t.size===1&&names.every(n=>n.slice(r.length).includes("/")))r+=[...t][0]+"/";else return r}}
 function dedupChart(j){let r=0;const p=j.song||j;const un=(a,g)=>{const k=new Set();return a.filter(n=>{const id=g(n);if(k.has(id)){r++;return false}k.add(id);return true})};
 if(Array.isArray(p.notes))p.notes.forEach(s=>{if(s&&Array.isArray(s.sectionNotes))s.sectionNotes=un(s.sectionNotes,n=>Math.round(n[0])+"|"+n[1])});
@@ -188,7 +195,6 @@ $("drop").ondragover=e=>e.preventDefault();
 $("drop").ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])};
 $("file").onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
 $("pickDir").onclick=e=>{e.preventDefault();e.stopPropagation();$("dir").click()};
-$("dir").onchange=e=>{const l=[...e.target.files];if(!l.length)return;const z=new JSZip();let t=0;l.forEach(x=>{const p=x.webkitRelativePath||x.name;z.file(p,x);z.files[p]._sz=x.size;t+=x.size});load({zipObj:z,name:(l[0].webkitRelativePath||"pasta").split("/")[0]+".zip",size:t})};
 
 
 let eng="?";
@@ -197,19 +203,6 @@ function detect(paths){
   if(has(/-metadata\.json$/i)||has(/(^|\/)data\/songs\//i)&&has(/-chart\.json$/i)||has(/(^|\/)preload\//i)||has(/\.hxc$/i))return"V-Slice";
   if(has(/(^|\/)data\/[^/]+\/[^/]+\.json$/i)||has(/(^|\/)(songs|weeks|characters|stages)\//i)||has(/pack\.json$/i)||has(/\.lua$/i))return"Psych Engine";
   return"?";
-}
-async function load(f){
-  try{
-    origName=f.name;origSize=f.size;outBlob=null;$("res").classList.add("hide");$("log").textContent="";
-    zip=f.zipObj||await JSZip.loadAsync(f);
-    files=Object.values(zip.files).filter(x=>!x.dir);root=findRoot(files.map(x=>x.name));
-    $("fname").textContent=f.name;$("engine").textContent=eng=detect(files.map(x=>x.name.slice(root.length)));
-    
-    $("sFiles").textContent=files.length;$("sSize").textContent=fmt(f.size);
-    $("sImg").textContent=files.filter(x=>/\.png$/i.test(x.name)).length;
-    $("heavy").textContent=[...files].sort((a,b)=>sz(b)-sz(a)).slice(0,5).map(x=>x.name.split("/").slice(-2).join("/")+" — "+fmt(sz(x))).join("\n");
-    ["info","opts","run"].forEach(i=>$(i).classList.remove("hide"));analyze();$("feat").classList.add("hide");
-  }catch(e){alert(t("err")+e.message)}
 }
 
 function pngRecode(blob,max){
@@ -238,59 +231,12 @@ async function hash(buf){
   return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 
-$("go").onclick=async()=>{
-  $("go").disabled=true;$("log").textContent="";
-  const o={png:$("oPng").checked,max:+$("oMax").value,json:$("oJson").checked,lua:$("oLua").checked,junk:$("oJunk").checked,dup:$("oDup").checked,dedup:$("oDedup").checked,strip:$("oStrip").checked,lvl:+$("oLvl").value};
-  const out=new JSZip(),seen=new Map();let removed=0,done=0,dupN=0,notesN=0;const atlas=new Set(files.filter(x=>/\.(xml|txt)$/i.test(x.name)).map(x=>x.name.replace(/\.(xml|txt)$/i,"")));
-  const junkRe=/(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini)$|\.(bak|tmp|old)$|(^|\/)__MACOSX\/|-chart\.json\.bak$|\.sm\.bak$/i;
-  for(const f of files){
-    const n=o.strip&&f.name.startsWith(root)?f.name.slice(root.length):f.name;done++;$("prog").style.width=(done/files.length*100)+"%";
-    if(o.junk&&junkRe.test(n)){removed++;log("[rm] "+n);continue}
-    let data=await f.async("uint8array");
-    if(o.dup){
-      const k=await hash(data);
-      if(seen.has(k)){dupN++;log("[dup] "+n+" = "+seen.get(k))}else
-      seen.set(k,n);
-    }
-    const before=data.length;
-    try{
-      if(/\.png$/i.test(n)&&(o.png||o.max)){
-        const keep=atlas.has(f.name.replace(/\.png$/i,""))||/(^|\/)icons?\//i.test(n);const b=await pngRecode(new Blob([data],{type:"image/png"}),keep?0:o.max);
-        if(b&&b.size<before){data=new Uint8Array(await b.arrayBuffer());log("[img] "+n+": "+fmt(before)+" → "+fmt(data.length))}
-      }else if((o.json||o.dedup)&&/\.json$/i.test(n)){
-        const t=new TextDecoder().decode(data);
-        const j=JSON.parse(t);let c=0;if(o.dedup)c=dedupChart(j);if(c){notesN+=c;log("[notes] "+n+": -"+c)}const m=(o.json||c)?JSON.stringify(j):t;
-        if(m.length<t.length)data=new TextEncoder().encode(m);
-        if(data.length<before)log("[json] "+n+": "+fmt(before)+" → "+fmt(data.length));
-      }else if(o.lua&&(eng==="V-Slice"?/\.(hxc|hscript|hx)$/i:eng==="Psych Engine"?/\.(lua|hscript|hx)$/i:/\.(lua|hscript|hx|hxc)$/i).test(n)){
-        const t=new TextDecoder().decode(data);
-        data=new TextEncoder().encode(cleanScript(t));
-        if(data.length<before)log("[js] "+n+": "+fmt(before)+" → "+fmt(data.length));
-      }
-    }catch(e){log("[warn] "+n+": "+e.message)}
-    // OGG/MP3/MP4 e demais arquivos são copiados sem alteração
-    out.file(n,data,{compression:"DEFLATE",compressionOptions:{level:o.lvl}});
-    await new Promise(r=>setTimeout(r,0));
-  }
-  log(t("zipping"));
-  outBlob=await out.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:o.lvl}});
-  const s=origSize-outBlob.size;
-  $("rBefore").textContent=fmt(origSize);$("rAfter").textContent=fmt(outBlob.size);
-  $("rSave").textContent=(s>0?Math.round(s/origSize*100):0)+"%";$("prog").style.width="100%";$("ring").style.setProperty("--p",Math.max(0,s/origSize*100)+"%");
-  $("res").classList.remove("hide");$("go").disabled=false;
-  log(t("done").replace("{a}",removed).replace("{b}",notesN)+(dupN?t("dups").replace("{c}",dupN):"")+".");
-};
 
 $("dl").onclick=()=>{
   if(!outBlob)return;
   const a=document.createElement("a");a.href=URL.createObjectURL(outBlob);
   a.download=origName.replace(/\.zip$/i,"")+"-OptiFNF.zip";a.click();
 };
-const PRE={s:{oPng:1,oJson:1,oLua:0,oJunk:1,oDedup:1,oDup:0,oStrip:0,oMax:"0",oLvl:"6"},b:{oPng:1,oJson:1,oLua:1,oJunk:1,oDedup:1,oDup:0,oStrip:0,oMax:"2048",oLvl:"6"},m:{oPng:1,oJson:1,oLua:1,oJunk:1,oDedup:1,oDup:1,oStrip:0,oMax:"1024",oLvl:"9"}};
-document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
-  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));
-  const p=PRE[c.dataset.p];for(const k in p){const e=$(k);if(e.type==="checkbox")e.checked=!!p[k];else e.value=p[k]}
-});
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("hide",p.id!=="p-"+t.dataset.t))});
 document.querySelectorAll(".sb").forEach(b=>b.onclick=()=>{document.querySelectorAll(".sb").forEach(x=>x.classList.toggle("on",x===b));$("s-opt").classList.toggle("hide",b.dataset.s!=="opt");$("s-ana").classList.toggle("hide",b.dataset.s!=="ana");document.body.dataset.sec=b.dataset.s});
 function analyze(){const C={img:/\.(png|jpe?g|webp)$/i,aud:/\.(ogg|mp3|wav|flac)$/i,vid:/\.(mp4|webm|mov)$/i,dat:/\.(json|xml|txt|csv)$/i,scr:/\.(lua|hx|hxc|hscript)$/i};const T={};let all=0;files.forEach(f=>{const z=sz(f);all+=z;let k="oth";for(const c in C)if(C[c].test(f.name)){k=c;break}T[k]=(T[k]||0)+z});$("cats").innerHTML=Object.entries(T).sort((a,b)=>b[1]-a[1]).map(([k,v],i)=>'<div class="cat"><div><span><i class="dot" style="background:hsl(265,80%,'+(72-i*9)+'%)"></i>'+t(k)+'</span><b>'+fmt(v)+'</b></div><div class="bar" style="margin:0"><i style="width:'+(all?v/all*100:0)+'%;background:hsl(265,80%,'+(72-i*9)+'%)"></i></div></div>').join("")}
@@ -300,9 +246,213 @@ const L={};for(const c in LS){const v=LS[c].split("|");L[c]={};K.forEach((k,i)=>
 let lang="";try{lang=localStorage.getItem("ofnf-lang")||""}catch(e){}
 if(!L[lang]){const n=(navigator.language||"en").slice(0,2);lang=L[n]?n:"en"}
 const t=k=>L[lang][k]||L.pt[k];
-function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$("lang").value=lang;if(files.length)analyze()}
+function applyLang(){document.querySelectorAll("[data-tx]").forEach(e=>{const a=e.dataset.tx.split("|");e.textContent=lang==="pt"?a[0]:(a[1]||a[0])});document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$("lang").value=lang;if(files.length)analyze()}
 $("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("ofnf-lang",lang)}catch(x){}applyLang()};
 applyLang();
+/* ===== OptiFNF 1.1: diagnostico, audio e seguranca ===== */
+const tr=(p,e)=>lang==="pt"?p:e;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const u32=(b,o)=>((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0,l32=(b,o)=>(b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0,l16=(b,o)=>b[o]|(b[o+1]<<8);
+const str=(b,o,n)=>String.fromCharCode.apply(null,b.subarray(o,o+n));
+function pngDims(b){return b.length>24&&u32(b,0)===0x89504e47&&u32(b,12)===0x49484452?{w:u32(b,16),h:u32(b,20)}:null}
+function parseWav(b){if(b.length<12||str(b,0,4)!=="RIFF"||str(b,8,4)!=="WAVE")return null;let o=12,f=null,d=0;const ch=[];
+ while(o+8<=b.length){const id=str(b,o,4),n=Math.min(l32(b,o+4),b.length-o-8);ch.push({id,o,n});if(id==="fmt "&&n>=16)f={ch:l16(b,o+10),sr:l32(b,o+12),bits:l16(b,o+22),br:l32(b,o+16)*8/1000};if(id==="data")d=n;o+=8+n+(n&1)}
+ return f&&{fmt:"WAV",ch:f.ch,sr:f.sr,bits:f.bits,br:f.br,dur:f.br?d*8/(f.br*1000):0,chunks:ch}}
+function id3len(b){return b.length>10&&str(b,0,3)==="ID3"?10+(((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127))+((b[5]&16)?10:0):0}
+function parseMp3(b){let o=id3len(b);while(o+4<b.length&&!(b[o]===255&&(b[o+1]&224)===224))o++;if(o+4>=b.length)return null;
+ const v=(b[o+1]>>3)&3,l=(b[o+1]>>1)&3,bi=b[o+2]>>4,si=(b[o+2]>>2)&3;if(v===1||l!==1||bi===0||bi===15||si===3)return null;
+ const BR=v===3?[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320]:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160],SR={3:[44100,48000,32000],2:[22050,24000,16000],0:[11025,12000,8000]}[v][si];
+ const ch=(b[o+3]>>6)===3?1:2,spf=v===3?1152:576,xo=o+4+(v===3?(ch===1?17:32):(ch===1?9:17));
+ let dur=0,br=BR[bi];if((str(b,xo,4)==="Xing"||str(b,xo,4)==="Info")&&(b[xo+7]&1)){dur=u32(b,xo+8)*spf/SR;if(dur>0)br=(b.length-o)*8/dur/1000}else dur=(b.length-o)*8/(br*1000);
+ return{fmt:"MP3",ch,sr:SR,br,dur}}
+function parseOgg(b){if(b.length<64||str(b,0,4)!=="OggS")return null;const p=27+b[26];if(b[p]!==1||str(b,p+1,6)!=="vorbis")return null;const ch=b[p+11],sr=l32(b,p+12),nom=l32(b,p+20);let g=0;
+ for(let i=b.length-14;i>=Math.max(0,b.length-70000);i--)if(b[i]===79&&b[i+1]===103&&b[i+2]===103&&b[i+3]===83){g=l32(b,i+6)+l32(b,i+10)*4294967296;break}
+ return{fmt:"OGG",ch,sr,br:nom/1000,dur:sr&&g>0&&g<1e12?g/sr:0}}
+function stripMp3(b){const s=id3len(b);let e=b.length;if(e-128>s&&str(b,e-128,3)==="TAG")e-=128;if(s===0&&e===b.length)return null;if(!(b[s]===255&&(b[s+1]&224)===224))return null;return b.slice(s,e)}
+function stripWav(b){const w=parseWav(b);if(!w)return null;const k=w.chunks.filter(c=>c.id==="fmt "||c.id==="fact"||c.id==="data");if(k.length===w.chunks.length||!k.some(c=>c.id==="data")||!k.some(c=>c.id==="fmt "))return null;
+ let n=4;k.forEach(c=>n+=8+c.n+(c.n&1));const o=new Uint8Array(8+n);o.set(b.subarray(0,4),0);new DataView(o.buffer).setUint32(4,n,true);o.set(b.subarray(8,12),8);let p=12;k.forEach(c=>{o.set(b.subarray(c.o,c.o+8+c.n),p);p+=8+c.n+(c.n&1)});return o}
+function atlasCheck(x,w,h){let fr=0,bad=0;const re=/<SubTexture\b([^>]*)>/g;let m;while((m=re.exec(x))){const g=k=>{const q=new RegExp("\\b"+k+'="(-?[\\d.]+)"').exec(m[1]);return q?+q[1]:0};fr++;if(g("x")<0||g("y")<0||g("x")+g("width")>w+0.5||g("y")+g("height")>h+0.5)bad++}return{frames:fr,bad}}
+function cleanScript(t,lua){let inL=false;return t.replace(/\r\n/g,"\n").split("\n").filter(l=>{if(inL){if(l.includes("]]"))inL=false;return true}if(l.includes("[[")&&!l.includes("]]")){inL=true;return true}const s=l.trim();return s!==""&&!(lua?/^--(?!\[)/.test(s):/^\/\/(?!\*)/.test(s))}).join("\n")}
+function scanScript(t,name){const out=[],lua=/\.lua$/i.test(name),HOT=/^(onUpdate|onUpdatePost|update|postUpdate|onBeatHit|onStepHit|onSectionHit|beatHit|stepHit)$/;
+ const MK=/\b(makeLuaSprite|makeAnimatedLuaSprite|makeLuaText|addLuaSprite|addLuaText|loadGraphic|loadSound|initLuaShader|FlxTimer|runTimer|FlxTween\.\w+|new\s+Flx\w+|new\s+FunkinSprite|precache\w*)\b/;
+ let cur="",sp=0,rm=0,pr=0,first=0;
+ t.split("\n").forEach((l,i)=>{const s=l.trim();if(!s||(lua?s.startsWith("--"):s.startsWith("//")))return;
+  const m=s.match(/^(?:local\s+)?function\s+([\w.:]+)/)||s.match(/^(?:public\s+|static\s+|override\s+)*function\s+(\w+)/);if(m)cur=m[1].split(/[.:]/).pop();
+  if(/\b(makeLuaSprite|makeAnimatedLuaSprite|new\s+FlxSprite|new\s+FunkinSprite)\b/.test(s))sp++;
+  if(/\b(removeLuaSprite|removeLuaText)\b|\.remove\(|\.destroy\(|\bkill\(/.test(s))rm++;
+  if(m||!HOT.test(cur))return;const fr=/pdate/i.test(cur),when=fr?tr("todo frame","every frame"):tr("a cada passo/batida","every step/beat"),k=MK.exec(s);
+  if(k)out.push({l:i+1,s:fr?"a":"m",m:tr(`"${k[1]}" dentro de ${cur}() (roda ${when})`,`"${k[1]}" inside ${cur}() (runs ${when})`),r:tr("Crie ou carregue o objeto uma vez (em onCreate) e só altere propriedades aqui. Repetir isso causa queda de FPS e vazamento de memória.","Create/load the object once (onCreate) and only change properties here. Repeating this causes FPS drops and memory leaks.")});
+  if(/^(for|while)\b/.test(s))out.push({l:i+1,s:"m",m:tr(`Laço dentro de ${cur}() (roda ${when})`,`Loop inside ${cur}() (runs ${when})`),r:tr("Evite laços longos aqui: limite as iterações ou calcule uma vez e reutilize o resultado.","Avoid long loops here: limit iterations or compute once and reuse the result.")});
+  if(fr&&/(getProperty|setProperty)(FromClass)?\(/.test(s)){pr++;if(pr===13)out.push({l:i+1,s:"i",m:tr(`Mais de 12 getProperty/setProperty em ${cur}()`,`More than 12 getProperty/setProperty in ${cur}()`),r:tr("Guarde valores em variáveis locais em vez de consultar a engine toda hora.","Keep values in local variables instead of querying the engine all the time.")})}});
+ if(sp>40)out.push({l:1,s:"m",m:tr(`${sp} sprites criados no script`,`${sp} sprites created in the script`),r:tr("Muitos sprites pesam na memória e na renderização; reaproveite ou agrupe objetos.","Many sprites cost memory and rendering time; reuse or group objects.")});
+ if(sp>10&&!rm)out.push({l:1,s:"m",m:tr("Cria sprites mas nunca remove/destrói nenhum","Creates sprites but never removes/destroys any"),r:tr("Possível acúmulo de objetos: remova o que sai de cena.","Possible object build-up: remove what leaves the scene.")});
+ return out.slice(0,8)}
+function scanShader(t){const o=[],ln=t.split("\n").length,tx=(t.match(/texture2D\s*\(|texture\s*\(/g)||[]).length,lp=(t.match(/\b(for|while)\s*\(/g)||[]).length;
+ if(tx>8)o.push({s:"a",m:tr(`${tx} leituras de textura por pixel`,`${tx} texture reads per pixel`),r:tr("Reduza as amostragens ou use um shader mais simples em aparelhos fracos.","Reduce samples or use a simpler shader on weak devices.")});
+ if(lp)o.push({s:"m",m:tr(`${lp} laço(s) dentro do shader (custo por pixel)`,`${lp} loop(s) inside the shader (per-pixel cost)`),r:tr("Diminua o número de iterações.","Lower the iteration count.")});
+ if(ln>200)o.push({s:"i",m:tr(`Shader longo (${ln} linhas)`,`Long shader (${ln} lines)`),r:tr("Shaders longos custam caro em GPUs fracas; teste no aparelho alvo.","Long shaders are costly on weak GPUs; test on the target device.")});return o}
+
+/* ===== ZIP em streaming (sem JSZip): leitura por partes e gravacao direta ===== */
+const CT=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+const dv=b=>new DataView(b.buffer,b.byteOffset,b.byteLength),rdU=async b=>new Uint8Array(await b.arrayBuffer()),tick=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)});
+const HAS=typeof DecompressionStream==="function"&&typeof CompressionStream==="function";
+const pipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer());
+const inflate=u=>pipe(u,new DecompressionStream("deflate-raw")),deflate=u=>pipe(u,new CompressionStream("deflate-raw"));
+function mkEntry(file,e){e.raw=async()=>{const h=dv(await rdU(file.slice(e.off,e.off+30)));if(h.getUint32(0,true)!==0x04034b50)throw new Error("local header");const s=e.off+30+h.getUint16(26,true)+h.getUint16(28,true);return rdU(file.slice(s,s+e.csize))};
+ e.read=async()=>{if(e.flags&1)throw new Error("encrypted");const r=await e.raw();const b=e.method===0?r:e.method===8?await inflate(r):(()=>{throw new Error("method "+e.method)})();if(b.length!==e.usize||crc32(b)!==e.crc)throw new Error("CRC32 mismatch");return b};return e}
+async function openZip(file){const S0=file.size,N=Math.min(S0,70000),tail=await rdU(file.slice(S0-N)),t=dv(tail);let i=N-22;while(i>=0&&t.getUint32(i,true)!==0x06054b50)i--;if(i<0)throw new Error("not a ZIP");
+ let n=t.getUint16(i+10,true),cdS=t.getUint32(i+12,true),cdO=t.getUint32(i+16,true);
+ if(n===0xFFFF||cdO===0xFFFFFFFF||cdS===0xFFFFFFFF){const lo=i-20;if(lo<0||t.getUint32(lo,true)!==0x07064b50)throw new Error("zip64");const zo=Number(t.getBigUint64(lo+8,true)),z=dv(await rdU(file.slice(zo,zo+56)));n=Number(z.getBigUint64(32,true));cdS=Number(z.getBigUint64(40,true));cdO=Number(z.getBigUint64(48,true))}
+ const cd=await rdU(file.slice(cdO,cdO+cdS)),c=dv(cd),dec=new TextDecoder(),out=[];let p=0;
+ for(let k=0;k<n;k++){if(c.getUint32(p,true)!==0x02014b50)throw new Error("central directory");const nl=c.getUint16(p+28,true),el=c.getUint16(p+30,true),cl=c.getUint16(p+32,true);
+  const e={flags:c.getUint16(p+8,true),method:c.getUint16(p+10,true),crc:c.getUint32(p+16,true),csize:c.getUint32(p+20,true),usize:c.getUint32(p+24,true),off:c.getUint32(p+42,true),name:dec.decode(cd.subarray(p+46,p+46+nl))};
+  let x=p+46+nl;const xe=x+el;while(x+4<=xe){const id=c.getUint16(x,true),l=c.getUint16(x+2,true);if(id===1){let q=x+4;if(e.usize===0xFFFFFFFF){e.usize=Number(c.getBigUint64(q,true));q+=8}if(e.csize===0xFFFFFFFF){e.csize=Number(c.getBigUint64(q,true));q+=8}if(e.off===0xFFFFFFFF)e.off=Number(c.getBigUint64(q,true))}x+=4+l}
+  p+=46+nl+el+cl;if(!e.name.endsWith("/"))out.push(mkEntry(file,e))}return out}
+const fileEntry=f=>({name:f.webkitRelativePath||f.name,usize:f.size,csize:f.size,method:0,crc:null,flags:0,raw:()=>rdU(f),read:()=>rdU(f)});
+class ZW{constructor(s){this.s=s;this.off=0;this.ents=[];this.total=0}
+ async add(name,u8,method,crc,usize){const nb=new TextEncoder().encode(name),h=new Uint8Array(30+nb.length),d=dv(h);d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x0800,true);d.setUint16(8,method,true);d.setUint16(12,0x21,true);d.setUint32(14,crc,true);d.setUint32(18,u8.length,true);d.setUint32(22,usize,true);d.setUint16(26,nb.length,true);h.set(nb,30);
+  await this.s.write(h);await this.s.write(u8);this.ents.push({nb,method,crc,cs:u8.length,us:usize,off:this.off});this.off+=h.length+u8.length;if(this.off>4294000000)throw new Error(tr("O ZIP passaria de 4 GB","The ZIP would exceed 4 GB"))}
+ async end(){if(this.ents.length>65534)throw new Error(tr("Mais de 65534 arquivos","More than 65534 files"));const st=this.off;let len=0;for(const e of this.ents){const c=new Uint8Array(46+e.nb.length),d=dv(c);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x0800,true);d.setUint16(10,e.method,true);d.setUint16(14,0x21,true);d.setUint32(16,e.crc,true);d.setUint32(20,e.cs,true);d.setUint32(24,e.us,true);d.setUint16(28,e.nb.length,true);d.setUint32(42,e.off,true);c.set(e.nb,46);await this.s.write(c);len+=c.length}
+  const t=new Uint8Array(22),d=dv(t);d.setUint32(0,0x06054b50,true);d.setUint16(8,this.ents.length,true);d.setUint16(10,this.ents.length,true);d.setUint32(12,len,true);d.setUint32(16,st,true);await this.s.write(t);await this.s.close();this.total=st+len+22;this.count=this.ents.length}}
+/* ===== PNG sem perda (nao muda pixels nem dimensoes) e versao do Psych ===== */
+const unz=u=>pipe(u,new DecompressionStream("deflate")),zz=u=>pipe(u,new CompressionStream("deflate"));
+function pngChunks(b){if(!(b.length>33&&u32(b,0)===0x89504e47&&u32(b,4)===0x0d0a1a0a))return null;const out=[];let p=8;while(p+12<=b.length){const n=u32(b,p),t=str(b,p+4,4);if(p+12+n>b.length)return null;out.push({t,o:p+8,n});p+=12+n;if(t==="IEND")break}return out}
+function pngUnfilter(raw,w,h,bpp){const st=w*bpp,px=new Uint8Array(h*st);for(let y=0;y<h;y++){const ft=raw[y*(st+1)],s=y*(st+1)+1,d=y*st,pv=d-st;for(let i=0;i<st;i++){const x=raw[s+i],a=i>=bpp?px[d+i-bpp]:0,b=y?px[pv+i]:0,c=(y&&i>=bpp)?px[pv+i-bpp]:0;let v;switch(ft){case 0:v=x;break;case 1:v=x+a;break;case 2:v=x+b;break;case 3:v=x+((a+b)>>1);break;case 4:{const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);v=x+(pa<=pb&&pa<=pc?a:pb<=pc?b:c);break}default:return null}px[d+i]=v&255}}return px}
+function pngRefilter(px,w,h,bpp){const st=w*bpp,out=new Uint8Array(h*(st+1)),cand=[0,1,2,3,4].map(()=>new Uint8Array(st));for(let y=0;y<h;y++){const d=y*st,pv=d-st;let bs=Infinity,bf=0;for(let f=0;f<5;f++){const c=cand[f];let sum=0;for(let i=0;i<st;i++){const x=px[d+i],a=i>=bpp?px[d+i-bpp]:0,b=y?px[pv+i]:0,cc=(y&&i>=bpp)?px[pv+i-bpp]:0;let p;switch(f){case 0:p=0;break;case 1:p=a;break;case 2:p=b;break;case 3:p=(a+b)>>1;break;default:{const q=a+b-cc,pa=Math.abs(q-a),pb=Math.abs(q-b),pc=Math.abs(q-cc);p=pa<=pb&&pa<=pc?a:pb<=pc?b:cc}}const v=(x-p)&255;c[i]=v;sum+=v<128?v:256-v}if(sum<bs){bs=sum;bf=f}}out[y*(st+1)]=bf;out.set(cand[bf],y*(st+1)+1)}return out}
+const pngKeep=new Set(["IHDR","PLTE","tRNS","gAMA","cHRM","sRGB","iCCP","sBIT"]);
+async function optPng(b){const cs=pngChunks(b);if(!cs||cs[0].t!=="IHDR"||cs.some(c=>c.t==="acTL"||c.t==="fcTL"||c.t==="fdAT"))return null;
+ const h=cs[0],w=u32(b,h.o),ht=u32(b,h.o+4),bd=b[h.o+8],ct=b[h.o+9],il=b[h.o+12],ids=cs.filter(c=>c.t==="IDAT");if(!ids.length)return null;
+ let tot=0;ids.forEach(c=>tot+=c.n);const z=new Uint8Array(tot);let q=0;ids.forEach(c=>{z.set(b.subarray(c.o,c.o+c.n),q);q+=c.n});
+ let raw;try{raw=await unz(z)}catch(e){return null}
+ const bpp={0:1,2:3,4:2,6:4}[ct];let best=z;const c1=await zz(raw);if(c1.length<best.length)best=c1;
+ if(bd===8&&il===0&&bpp&&raw.length===ht*(1+w*bpp)&&w*ht*bpp<=150e6){const px=pngUnfilter(raw,w,ht,bpp);if(px){const f=pngRefilter(px,w,ht,bpp),back=pngUnfilter(f,w,ht,bpp);let same=!!back&&back.length===px.length;for(let i=0;same&&i<px.length;i++)if(back[i]!==px[i])same=false;if(same){const c2=await zz(f);if(c2.length<best.length)best=c2}}}
+ const mk=(t,d)=>{const o=new Uint8Array(12+d.length),v=dv(o);v.setUint32(0,d.length);for(let i=0;i<4;i++)o[4+i]=t.charCodeAt(i);o.set(d,8);v.setUint32(8+d.length,crc32(o.subarray(4,8+d.length)));return o};
+ const parts=[b.subarray(0,8)];let done=false;for(const c of cs){if(c.t==="IDAT"){if(!done){parts.push(mk("IDAT",best));done=true}}else if(pngKeep.has(c.t)||c.t==="IEND"||/^[A-Z]/.test(c.t))parts.push(b.subarray(c.o-8,c.o+c.n+4))}
+ let n=0;parts.forEach(p=>n+=p.length);if(n>=b.length)return null;const o=new Uint8Array(n);let p=0;parts.forEach(x=>{o.set(x,p);p+=x.length});return o}
+let PV=null;
+async function psychVersion(){const ev=[];let v1=0,u7=0,st7=0,six=0,leg=0;const nm=e=>e.name.slice(root.length),txt=async(e,m)=>{try{return e.usize>m?null:new TextDecoder().decode(await e.read())}catch(x){return null}};
+ for(const e of files.filter(e=>/(^|\/)data\/[^/]+\/[^/]+\.json$/i.test(nm(e))&&!/events\.json$/i.test(nm(e))).slice(0,8)){const s=await txt(e,3e6);if(!s)continue;let j;try{j=JSON.parse(s)}catch(x){continue}const g=j&&(j.song&&typeof j.song==="object"?j.song:j);if(!g||!Array.isArray(g.notes))continue;
+  if(typeof g.format==="string"&&g.format.indexOf("psych_v1")===0){v1++;ev.push(nm(e)+' → "format": "'+g.format+'"')}else{leg++;if("disableNoteRGB" in g){u7++;st7++;ev.push(nm(e)+" → disableNoteRGB")}}}
+ for(const e of files.filter(e=>/(^|\/)characters\/[^/]+\.json$/i.test(nm(e))).slice(0,6)){const s=await txt(e,2e5);if(s&&s.includes('"_editor_isPlayer"')){u7++;st7++;ev.push(nm(e)+" → _editor_isPlayer");break}}
+ const hx=files.filter(e=>/\.hx$/i.test(e.name));if(hx.length){u7++;ev.push(tr(`${hx.length} script(s) .hx (HScript)`,`${hx.length} .hx script(s) (HScript)`))}
+ let n7=0,n6=0;for(const e of files.filter(e=>/\.(lua|hx)$/i.test(e.name)).slice(0,60)){const s=await txt(e,4e5);if(!s)continue;if(/\b(createInstance|addInstance|callMethod|callMethodFromClass)\s*\(/.test(s)||/import\s+(states|backend|objects|psychlua|substates|cutscenes)\./.test(s))n7++;if(/import\s+(PlayState|Paths|Character|Conductor|ClientPrefs|CoolUtil)\s*;/.test(s))n6++}
+ if(n7){u7++;ev.push(tr(`${n7} script(s) com recursos do 0.7+ (imports com pacote, createInstance/callMethod)`,`${n7} script(s) using 0.7+ features (package imports, createInstance/callMethod)`))}
+ if(n6){six++;ev.push(tr(`${n6} script(s) com imports sem pacote (estilo 0.6)`,`${n6} script(s) with package-less imports (0.6 style)`))}
+ if(v1)return{v:"1.0.4",l:"Psych 1.0.4",c:tr("alta","high"),ev};
+ if(u7)return{v:"0.7.0–0.7.3",l:"Psych 0.7.x",c:st7?tr("alta","high"):tr("média","medium"),ev};
+ if(six)return{v:"0.6.3",l:"Psych 0.6.3",c:tr("média","medium"),ev};
+ if(leg){ev.push(tr("chart no formato antigo, sem marcas do 0.7","old-format chart, no 0.7 markers"));return{v:tr("0.6.3 ou 0.7.x","0.6.3 or 0.7.x"),l:"Psych 0.6/0.7",c:tr("baixa","low"),ev}}
+ return{v:null,l:"Psych Engine",c:"",ev:[tr("nenhuma marca de versão encontrada","no version markers found")]}}
+function showVer(r){PV=r;$("engine").textContent=r.l;$("engine").title=r.v?r.v+" ("+r.c+")":""}
+const verHtml=()=>PV?'<div class="iss s-i"><b>'+esc(PV.l)+(PV.v?" · "+esc(PV.v):"")+(PV.c?" · "+tr("confiança ","confidence ")+esc(PV.c):"")+'</b>'+PV.ev.map(esc).join("<br>")+'<small>'+tr("Estimativa pelos arquivos do mod; só distingue 0.6.3, 0.7.x e 1.0.4.","Estimate from the mod files; it only tells 0.6.3, 0.7.x and 1.0.4 apart.")+'</small></div>':"";
+const NOCOMP=/\.(png|jpe?g|gif|webp|ogg|mp3|mp4|webm|zip|7z|rar|flac|m4a|aac)$/i;
+async function pack(name,u8,lvl){if(!HAS||lvl<=1||!u8.length||NOCOMP.test(name))return[u8,0];const d=await deflate(u8);return d.length<u8.length?[d,8]:[u8,0]}
+async function getSink(name){
+ if($("oDisk").checked&&window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:name,types:[{description:"ZIP",accept:{"application/zip":[".zip"]}}]}),w=await h.createWritable();return{disk:true,h,write:b=>w.write(b),close:()=>w.close()}}catch(e){if(e&&e.name==="AbortError")return null}}
+ let parts=[],pb=0;const s={disk:false,blob:null,async write(b){parts.push(b);pb+=b.length;if(pb>67108864){parts=[new Blob(parts)];pb=0}},async close(){s.blob=new Blob(parts,{type:"application/zip"});parts=[]}};return s}
+let ALL=[],REV=new Set(),CORR=[],DIAG=null,outSize=0,outFile=null;
+async function writeAll(sink,prog){const zw=new ZW(sink);let k=0;
+ for(const it of ALL){k++;prog(k/ALL.length);if(it.rule==="junk"&&!REV.has(it.n))continue;const e=it.e;
+  if(it.rule==="mod"&&!REV.has(it.n))await zw.add(it.n,await rdU(it.blob),it.m,it.crc,it.us);
+  else{const raw=await e.raw();let bad=false;if(e.crc!=null){if(e.method===0)bad=crc32(raw)!==e.crc;else if(e.method===8&&e.usize<=268435456){try{bad=crc32(await inflate(raw))!==e.crc}catch(x){bad=true}}}
+   if(bad){log("[corrupt] "+it.n);if(!CORR.includes(it.n))CORR.push(it.n);continue}
+   await zw.add(it.n,raw,e.method,e.crc!=null?e.crc:crc32(e.method===0?raw:await inflate(raw)),e.usize)}
+  if(k%10===0)await tick()}
+ await zw.end();return zw}
+async function verifyZip(file,expected){try{const es=await openZip(file);let n=0;for(const e of es){await e.read();if(++n%20===0)await tick()}return n===expected?n:-1}catch(x){return -1}}
+function updRes(){const s=origSize-outSize;$("rBefore").textContent=fmt(origSize);$("rAfter").textContent=fmt(outSize);$("rSave").textContent=(s>0?Math.round(s/origSize*100):0)+"%";$("ring").style.setProperty("--p",Math.max(0,s/origSize*100)+"%")}
+const vram0=()=>ALL.reduce((a,e)=>a+e.v0,0),vram1=()=>ALL.reduce((a,e)=>a+(e.rule&&REV.has(e.n)?e.v0:e.v1),0);
+const rl=e=>e.rule==="junk"?tr("removido","removed"):/\.png$/i.test(e.n)?"PNG":/\.json$/i.test(e.n)?"JSON":/\.(mp3|wav)$/i.test(e.n)?tr("áudio","audio"):"script";
+async function integ(cnt,disk){$("integ").textContent=tr("Verificando o ZIP gerado...","Verifying the generated ZIP...");const n=await verifyZip(outFile,cnt);let m=n<0?tr("Falha ao verificar o ZIP gerado","Failed to verify the generated ZIP"):tr(`ZIP verificado: ${n} arquivos íntegros`,`ZIP verified: ${n} files OK`);if(CORR.length)m+=" · "+tr(`${CORR.length} arquivo(s) ilegível(is) não copiado(s)`,`${CORR.length} unreadable file(s) not copied`);if(disk)m+=" · "+tr("salvo no arquivo que você escolheu","saved to the file you chose");$("integ").textContent=m}
+async function postRun(zw,disk){
+ $("rVram").textContent=fmt(vram0())+" → "+fmt(vram1());
+ const ch=ALL.filter(e=>e.rule),box=$("chgList");box.textContent="";$("chgCard").classList.toggle("hide",!ch.length);
+ ch.slice(0,150).forEach(e=>{const r=document.createElement("div"),s=document.createElement("span"),sm=document.createElement("small"),c=document.createElement("input");r.className="row";c.type="checkbox";c.checked=!REV.has(e.n);c.onchange=()=>{c.checked?REV.delete(e.n):REV.add(e.n)};s.textContent=e.n;sm.textContent=rl(e)+(e.rule==="junk"?"":" · "+fmt(e.b0)+" → "+fmt(e.len));s.appendChild(sm);r.append(s,c);box.appendChild(r)});
+ if(ch.length>150){const p=document.createElement("small");p.textContent=tr(`Mostrando 150 de ${ch.length}`,`Showing 150 of ${ch.length}`);box.appendChild(p)}
+ await integ(zw.count,disk)}
+async function finish(sink,zw){outSize=zw.total;outBlob=sink.disk?null:sink.blob;outFile=sink.disk?await sink.h.getFile():sink.blob;updRes();$("dl").classList.toggle("hide",sink.disk)}
+$("chgApply").onclick=async()=>{const b=$("chgApply"),sink=await getSink(origName.replace(/\.zip$/i,"")+"-OptiFNF.zip");if(!sink)return;b.disabled=true;try{const zw=await writeAll(sink,()=>{});await finish(sink,zw);await postRun(zw,sink.disk)}catch(e){alert(e.message)}b.disabled=false};
+async function load(f){try{
+ if(!HAS)throw new Error(tr("Navegador antigo: atualize para abrir ZIPs","Old browser: please update to open ZIPs"));
+ origName=f.name;origSize=f.size;outBlob=null;outFile=null;$("res").classList.add("hide");$("log").textContent="";
+ files=f.entries||await openZip(f);root=findRoot(files.map(x=>x.name));
+ $("fname").textContent=f.name;$("engine").textContent=eng=detect(files.map(x=>x.name.slice(root.length)));PV=null;if(eng==="Psych Engine")psychVersion().then(showVer);
+ $("sFiles").textContent=files.length;$("sSize").textContent=fmt(f.size);$("sImg").textContent=files.filter(x=>/\.png$/i.test(x.name)).length;
+ $("heavy").textContent=[...files].sort((a,b)=>b.usize-a.usize).slice(0,5).map(x=>x.name.split("/").slice(-2).join("/")+" — "+fmt(x.usize)).join("\n");
+ if(window.showSaveFilePicker){$("oDiskRow").classList.remove("hide");$("oDisk").checked=f.size>157286400}
+ ["info","opts","run"].forEach(i=>$(i).classList.remove("hide"));analyze()}catch(e){log("[error] "+e.message);alert(t("err")+e.message)}}
+$("dir").onchange=e=>{const l=[...e.target.files];if(!l.length)return;load({entries:l.map(fileEntry),name:(l[0].webkitRelativePath||"pasta").split("/")[0]+".zip",size:l.reduce((a,x)=>a+x.size,0)})};
+$("go").onclick=async()=>{
+ const o={png:$("oPng").checked,json:$("oJson").checked,junk:$("oJunk").checked,dup:$("oDup").checked,dedup:$("oDedup").checked,strip:$("oStrip").checked,aud:$("oAud").checked,lua:$("oLua").checked,lvl:+$("oLvl").value};
+ const sink=await getSink(origName.replace(/\.zip$/i,"")+"-OptiFNF.zip");if(!sink)return;
+ $("go").disabled=true;$("log").textContent="";ALL=[];REV=new Set();CORR=[];
+ try{const tot=files.reduce((a,e)=>a+e.usize,0)||1,seen=new Map();let done=0,removed=0,dupN=0,notesN=0;
+  const junkRe=/(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini)$|\.(bak|tmp|old)$|(^|\/)__MACOSX\/|-chart\.json\.bak$|\.sm\.bak$/i;
+ const scr=eng==="V-Slice"?/\.(hxc|hscript|hx)$/i:eng==="Psych Engine"?/\.(lua|hscript|hx)$/i:/\.(lua|hscript|hx|hxc)$/i;
+ for(const e of files){const n=o.strip&&e.name.startsWith(root)?e.name.slice(root.length):e.name;done+=e.usize;$("prog").style.width=(done/tot*60)+"%";
+  if(o.junk&&junkRe.test(n)){removed++;log("[rm] "+n);ALL.push({n,e,rule:"junk",v0:0,v1:0});continue}
+  if(o.dup&&e.crc!=null){const k=e.crc+"-"+e.usize;if(seen.has(k)){dupN++;log("[dup] "+n+" = "+seen.get(k))}else seen.set(k,n)}
+  const isPng=/\.png$/i.test(n),need=(isPng&&o.png)||(/\.json$/i.test(n)&&(o.json||o.dedup))||(o.lua&&scr.test(n))||(o.aud&&/\.(mp3|wav)$/i.test(n));
+  if(!need){ALL.push({n,e,rule:null,v0:0,v1:0});continue}
+  let data;try{data=await e.read()}catch(x){log("[corrupt] "+n+": "+x.message);CORR.push(n);continue}
+  const before=data.length,orig0=data,pd=isPng?pngDims(data):null;
+  try{
+   if(isPng&&o.png){if(pd&&pd.w*pd.h>1e8)log("[img] "+n+": "+tr("imagem enorme, mantida","huge image, kept"));else{const r=await optPng(data);if(r&&r.length<before){data=r;log("[img] "+n+": "+fmt(before)+" → "+fmt(data.length))}}
+   }else if((o.json||o.dedup)&&/\.json$/i.test(n)){
+     const tx=new TextDecoder().decode(data),j=JSON.parse(tx);let c=0;if(o.dedup)c=dedupChart(j);if(c){notesN+=c;log("[notes] "+n+": -"+c)}const m=(o.json||c)?JSON.stringify(j):tx;
+     if(m.length<tx.length)data=new TextEncoder().encode(m);if(data.length<before)log("[json] "+n+": "+fmt(before)+" → "+fmt(data.length));
+   }else if(o.aud&&/\.(mp3|wav)$/i.test(n)){const r=/\.mp3$/i.test(n)?stripMp3(data):stripWav(data);if(r&&r.length<data.length){data=r;log("[audio] "+n+": "+fmt(before)+" → "+fmt(data.length))}
+   }else if(o.lua&&scr.test(n)){const tx=new TextDecoder().decode(data);data=new TextEncoder().encode(cleanScript(tx,/\.lua$/i.test(n)));if(data.length<before)log("[js] "+n+": "+fmt(before)+" → "+fmt(data.length))}
+  }catch(x){log("[warn] "+n+": "+x.message)}
+  const p2=pd&&pngDims(data)||pd,vs={v0:pd?pd.w*pd.h*4:0,v1:p2?p2.w*p2.h*4:0};
+  if(data!==orig0&&data.length<=before){const crc=crc32(data),[u,m]=await pack(n,data,o.lvl);ALL.push({n,e,rule:"mod",blob:new Blob([u]),m,crc,us:data.length,b0:before,len:data.length,...vs})}else ALL.push({n,e,rule:null,...vs});
+  if(ALL.length%8===0)await tick()}
+ log(t("zipping"));const zw=await writeAll(sink,p=>{$("prog").style.width=(60+p*40)+"%"});await finish(sink,zw);
+ $("res").classList.remove("hide");$("go").disabled=false;await postRun(zw,sink.disk);
+ log(t("done").replace("{a}",removed).replace("{b}",notesN)+(dupN?t("dups").replace("{c}",dupN):"")+".")
+ }catch(x){log("[error] "+x.message);alert(x.message);$("go").disabled=false}};
+async function deepScan(){
+ if(!files.length)return;$("deepBtn").disabled=true;if(eng==="Psych Engine"&&!PV)showVer(await psychVersion());
+ const I=[],AU=[],S={vram:0,top:[]},seen=new Map(),dims={},xmls=[];let k=0;const add=(s,f,m,r)=>I.push({s,f,m,r});
+ for(const f of files){const n=f.name;k++;$("diagP").textContent=k+"/"+files.length;
+  let b;try{b=await f.read()}catch(e){add("a",n,tr("Arquivo corrompido ou ilegível no ZIP","Corrupted or unreadable file in the ZIP"),tr("Reexporte o mod; este arquivo não será copiado na otimização.","Re-export the mod; this file won't be copied when optimizing."));continue}
+  if(!b.length){add("m",n,tr("Arquivo vazio (0 bytes)","Empty file (0 bytes)"),tr("Confira se o arquivo não corrompeu no download.","Check the file wasn't corrupted in the download."));continue}
+  const mm=n.match(/\.(\w+)$/),x=mm?mm[1].toLowerCase():"";
+  if(/^(png|ogg|mp3|wav)$/.test(x)){const h=await hash(b);if(seen.has(h))add("i",n,tr(`Idêntico a ${seen.get(h)} (${fmt(b.length)})`,`Identical to ${seen.get(h)} (${fmt(b.length)})`),tr("O jogo acha arquivos pelo caminho: só remova se nenhum script ou chart usar os dois nomes.","The game finds files by path: only remove if no script or chart uses both names."));else seen.set(h,n)}
+  if(x==="png"){const d=pngDims(b);if(d){const v=d.w*d.h*4;dims[n.slice(0,-4)]=d;S.vram+=v;S.top.push([n,v,d]);
+   if(d.w>4096||d.h>4096)add("a",n,tr(`Textura enorme ${d.w}x${d.h} (~${fmt(v)} na memória)`,`Huge texture ${d.w}x${d.h} (~${fmt(v)} in memory)`),tr("Aparelhos fracos costumam não suportar texturas acima de 4096 px. Reduzir a imagem muda o tamanho dela no jogo: faça no editor de imagens e compense com o scale no script ou no stage. O OptiFNF não redimensiona imagens.","Weak devices often can't handle textures above 4096 px. Shrinking an image changes its size in game: do it in an image editor and compensate with scale in the script or stage. OptiFNF does not resize images."));
+   else if(d.w>2048||d.h>2048)add("m",n,tr(`Textura grande ${d.w}x${d.h} (~${fmt(v)} na memória)`,`Large texture ${d.w}x${d.h} (~${fmt(v)} in memory)`),tr("Reduzir exige compensar o scale no script ou no stage, senão a imagem muda de tamanho no jogo. O OptiFNF não redimensiona imagens.","Shrinking requires compensating scale in the script or stage, or the image changes size in game. OptiFNF does not resize images."))}}
+  if(x==="xml"){const t=new TextDecoder().decode(b);if(t.includes("<SubTexture"))xmls.push([n,t])}
+  if(/^(ogg|mp3|wav)$/.test(x)){const a=x==="wav"?parseWav(b):x==="mp3"?parseMp3(b):parseOgg(b);
+   if(!a)add("m",n,tr("Cabeçalho de áudio não reconhecido","Unrecognized audio header"),tr("Pode estar corrompido ou ser uma variante incomum; teste no jogo.","May be corrupted or an unusual variant; test in game."));
+   else{AU.push({n,size:b.length,...a});const MB=b.length/1048576;
+    if(MB>8)add("m",n,tr(`Áudio grande (${MB.toFixed(1)} MB${a.dur?`, ${a.dur.toFixed(0)} s`:""})`,`Large audio (${MB.toFixed(1)} MB${a.dur?`, ${a.dur.toFixed(0)} s`:""})`),tr("Áudios longos pesam na memória e no carregamento. Procure silêncio ou trechos não usados e edite fora da ferramenta, testando a sincronia.","Long audio costs memory and load time. Look for silence or unused parts and edit outside the tool, checking sync."));
+    if(x==="wav")add("m",n,tr(`WAV sem compressão (~${(a.br*60/8/1024).toFixed(1)} MB por minuto)`,`Uncompressed WAV (~${(a.br*60/8/1024).toFixed(1)} MB per minute)`),tr("O OptiFNF não converte formatos. Se a engine aceitar outro formato, converta fora da ferramenta e teste a sincronia.","OptiFNF doesn't convert formats. If the engine accepts another format, convert outside the tool and check sync."));
+    else if(a.br>192)add("i",n,tr(`Bitrate alto (${Math.round(a.br)} kbps)`,`High bitrate (${Math.round(a.br)} kbps)`),tr("Pode haver espaço a economizar; reencode fora da ferramenta se quiser, sem trocar o formato.","There may be space to save; re-encode outside the tool if you want, without changing the format."));
+    if(a.sr>48000)add("i",n,tr(`Sample rate alto (${a.sr} Hz)`,`High sample rate (${a.sr} Hz)`),tr("Mais de 48 kHz raramente traz ganho audível no jogo.","More than 48 kHz rarely gives an audible gain in game."))}}
+  if(/^(lua|hx|hxc|hscript)$/.test(x))scanScript(new TextDecoder().decode(b),n).forEach(i=>add(i.s,n+":"+i.l,i.m,i.r));
+  if(/^(frag|vert)$/.test(x))scanShader(new TextDecoder().decode(b)).forEach(i=>add(i.s,n,i.m,i.r));
+  if(k%15===0)await tick()}
+ for(const [n,t] of xmls){const d=dims[n.slice(0,-4)];if(!d)continue;const r=atlasCheck(t,d.w,d.h);
+  if(r.bad)add("a",n,tr(`${r.bad} de ${r.frames} quadros fora dos limites da imagem (${d.w}x${d.h})`,`${r.bad} of ${r.frames} frames outside the image bounds (${d.w}x${d.h})`),tr("Imagem e .xml não combinam: as animações podem falhar. Não reduza esta imagem.","Image and .xml don't match: animations may fail. Don't shrink this image."));
+  if(r.frames>2000)add("m",n,tr(`Atlas com ${r.frames} quadros`,`Atlas with ${r.frames} frames`),tr("Atlas enormes atrasam o carregamento; considere dividir em partes.","Huge atlases slow loading; consider splitting them."))}
+ if(S.vram>268435456)add("a",tr("Geral","Overall"),tr(`Texturas somam ~${fmt(S.vram)} de memória (estimado)`,`Textures add up to ~${fmt(S.vram)} of memory (estimated)`),tr("Acima de 256 MB aparelhos fracos podem fechar o jogo. Reduza as maiores texturas.","Above 256 MB weak devices may close the game. Shrink the biggest textures."));
+ else if(S.vram>134217728)add("m",tr("Geral","Overall"),tr(`Texturas somam ~${fmt(S.vram)} de memória (estimado)`,`Textures add up to ~${fmt(S.vram)} of memory (estimated)`),tr("Acima de 128 MB pode pesar em aparelhos fracos.","Above 128 MB may be heavy on weak devices."));
+ I.sort((a,b)=>"ami".indexOf(a.s)-"ami".indexOf(b.s));DIAG={I,AU,S};const c={a:0,m:0,i:0};I.forEach(i=>c[i.s]++);
+ S.top.sort((a,b)=>b[1]-a[1]);
+ $("diag").innerHTML=verHtml()+'<div class="stats"><div><b>'+c.a+'</b><small>'+tr("críticos","critical")+'</small></div><div><b>'+c.m+'</b><small>'+tr("atenção","warning")+'</small></div><div><b>'+fmt(S.vram)+'</b><small>'+tr("textura estimada","est. texture")+'</small></div></div><p class="lbl" style="margin-top:14px">'+tr("Problemas e recomendações","Findings and recommendations")+'</p>'+(I.length?I.slice(0,80).map(i=>'<div class="iss s-'+i.s+'"><b>'+esc(i.f)+'</b>'+esc(i.m)+'<small>'+esc(i.r)+'</small></div>').join(""):'<small>'+tr("Nenhum problema encontrado pelas verificações do OptiFNF.","No issues found by OptiFNF checks.")+'</small>')+(I.length>80?'<small>'+tr(`Mostrando 80 de ${I.length}; o relatório (.txt) tem todos.`,`Showing 80 of ${I.length}; the report (.txt) has them all.`)+'</small>':'')+(S.top.length?'<p class="lbl" style="margin-top:14px">'+tr("Maiores texturas (estimativa RGBA)","Biggest textures (RGBA estimate)")+'</p>'+S.top.slice(0,5).map(x=>'<small>'+esc(x[0])+' — '+x[2].w+'x'+x[2].h+' · '+fmt(x[1])+'</small>').join("<br>"):'')+(AU.length?'<p class="lbl" style="margin-top:14px">'+tr("Maiores áudios","Biggest audio files")+'</p>'+AU.sort((a,b)=>b.size-a.size).slice(0,5).map(a=>'<small>'+esc(a.n)+' — '+a.fmt+' · '+a.sr+' Hz · '+a.ch+'ch · '+(a.dur?a.dur.toFixed(1)+' s · ':'')+Math.round(a.br)+' kbps · '+fmt(a.size)+'</small>').join("<br>"):'');
+ $("diagP").textContent="";$("repBtn2").classList.remove("hide");$("deepBtn").disabled=false}
+function makeReport(){const L=["OptiFNF - "+tr("Relatório","Report"),origName+" | "+new Date().toISOString(),""];
+ if(outSize){L.push(tr("== Resultado ==","== Result =="),fmt(origSize)+" -> "+fmt(outSize)+" | "+tr("textura estimada (RGBA): ","est. texture (RGBA): ")+fmt(vram0())+" -> "+fmt(vram1()),$("integ").textContent,"",tr("== Alterações (R = revertida) ==","== Changes (R = reverted) =="));ALL.filter(e=>e.rule).forEach(e=>L.push((REV.has(e.n)?"R ":"  ")+e.n+" ["+rl(e)+"]"+(e.rule==="junk"?"":" "+fmt(e.b0)+" -> "+fmt(e.len))));L.push("")}
+ if(PV)L.push("Psych: "+PV.l+(PV.v?" ("+PV.v+", "+PV.c+")":"")+" | "+PV.ev.join("; "),"");if(DIAG){L.push(tr("== Diagnóstico ==","== Diagnostics =="));DIAG.I.forEach(i=>L.push("["+i.s.toUpperCase()+"] "+i.f+" - "+i.m+" | "+i.r));L.push("")}
+ L.push(tr("Observação: FPS, frame time e uso de RAM durante o jogo NÃO foram medidos. Meça dentro da engine.","Note: in-game FPS, frame time and RAM use were NOT measured. Measure inside the engine."));return L.join("\n")}
+function dlText(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([makeReport()],{type:"text/plain"}));a.download=origName.replace(/\.zip$/i,"")+"-OptiFNF-report.txt";a.click()}
+$("deepBtn").onclick=deepScan;$("repBtn").onclick=dlText;$("repBtn2").onclick=dlText;
+const PRE2={p:{oPng:1,oJson:1,oLua:1,oJunk:1,oDedup:1,oDup:1,oAud:1,oStrip:0,oLvl:"6"},b:{oPng:1,oJson:1,oLua:0,oJunk:1,oDedup:1,oDup:0,oAud:1,oStrip:0,oLvl:"6"},f:{oPng:1,oJson:1,oLua:1,oJunk:1,oDedup:1,oDup:1,oAud:1,oStrip:0,oLvl:"6"}};
+function setChip(k){document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.p===k))}
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{setChip(c.dataset.p);const p=PRE2[c.dataset.p];if(!p)return;for(const k in p){const e=$(k);if(e.type==="checkbox")e.checked=!!p[k];else e.value=p[k]}});
+document.querySelectorAll("#opts input,#opts select").forEach(e=>e.addEventListener("change",()=>{if(e.id!=="oDisk")setChip("c")}));
 </script>
 </body>
 </html>
